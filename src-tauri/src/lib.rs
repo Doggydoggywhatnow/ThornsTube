@@ -154,14 +154,6 @@ fn botguard_protocol<R: tauri::Runtime>(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    // WebKitGTK's DMA-BUF renderer can make video stutter between neighbouring frames on some
-    // GPU/driver setups (and leaves the window blank after a resize on others). Disable it by
-    // default; set WEBKIT_DISABLE_DMABUF_RENDERER=0 to opt back in and compare.
-    #[cfg(target_os = "linux")]
-    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
-        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
-    }
-
     tauri::Builder::default()
         .manage(Clients::default())
         .setup(|app| {
